@@ -71,10 +71,12 @@
   h1 span{display:block;white-space:nowrap}
   h1 .hello{color:var(--hello);font-weight:700}
   .lede{
-    margin:clamp(22px,2.6vw,32px) 0 0;max-width:27rem;
+    margin:clamp(22px,2.6vw,32px) 0 0;max-width:30rem;
     color:var(--muted);font-size:clamp(1.06rem,1.45vw,1.24rem);line-height:1.6;
   }
+  .lede strong,.lede span{display:block}
   .lede strong{color:var(--text);font-weight:600}
+  .lede span{margin-top:4px}
 
   .cta{
     display:inline-flex;align-items:center;justify-content:center;gap:14px;
@@ -167,7 +169,7 @@
       <span class="hello rise d1">Hello.</span>
       <span class="rise d2">The Bazaar is here.</span>
     </h1>
-    <p class="lede rise d3"><strong>We invite you to visit our account.</strong> We talk about addictions, discuss various issues.</p>
+    <p class="lede rise d3"><strong>We invite you to visit our account.</strong><span>We talk about addictions, discuss various issues.</span></p>
     <a class="cta rise d4" href="#">
       Visit our account
       <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
