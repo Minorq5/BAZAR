@@ -110,6 +110,7 @@
   .mark .top{animation:openTop 1.25s var(--ease) .2s both}
   .mark .bottom{animation:openBottom 1.25s var(--ease) .2s both}
   .mark .dot{animation:dotIn 1s var(--ease) .05s both}
+  .mark .label{opacity:0;animation:fade .8s var(--ease) 1s forwards}
 
   @keyframes openTop{from{transform:translateY(46%);opacity:0}to{transform:none;opacity:1}}
   @keyframes openBottom{from{transform:translateY(-46%);opacity:0}to{transform:none;opacity:1}}
@@ -145,7 +146,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
-    .rise,.lockup,.figure::before{opacity:1}
+    .rise,.lockup,.figure::before,.mark .label{opacity:1}
     .figure::after{display:none}
   }
 </style>
@@ -186,7 +187,7 @@
       <g fill="#0b5baa">
         <path class="half top" d="M-463.1-80A470 470 0 0 1 463.1-80H311.9A322 322 0 0 0-311.9-80Z"/>
         <path class="half bottom" d="M-463.1 80A470 470 0 0 0 463.1 80H311.9A322 322 0 0 1-311.9 80Z"/>
-        <g id="pupil"><circle class="dot" r="160"/></g>
+        <g id="pupil"><circle class="dot" r="160"/><path class="label" fill="#fff" d="M-98 36.6V-36.6H-71.3Q-59.1 -36.6 -52.5 -32.1Q-45.9 -27.6 -45.9 -19.5Q-45.9 -13.5 -49.9 -9.1Q-53.9 -4.6 -60.2 -2.9V-2.7Q-52.4 -1.7 -47.7 3.1Q-43 7.9 -43 14.8Q-43 24.8 -50.2 30.7Q-57.4 36.6 -69.9 36.6ZM-81.5 -24.5V-7.1H-74.3Q-69.2 -7.1 -66.2 -9.6Q-63.3 -12 -63.3 -16.4Q-63.3 -24.5 -75.3 -24.5ZM-81.5 5.2V24.5H-72.6Q-66.9 24.5 -63.6 21.8Q-60.4 19.1 -60.4 14.6Q-60.4 10.2 -63.6 7.7Q-66.8 5.2 -72.5 5.2ZM23.8 36.6H-35.2V27.1L2.3 -23.2H-32.5V-36.6H23.7V-27.4L-13 23.2H23.8ZM98 36.6H79.1L67.7 17.8Q66.4 15.6 65.2 13.9Q64 12.3 62.8 11.1Q61.6 9.9 60.3 9.2Q59 8.6 57.5 8.6H53.1V36.6H36.6V-36.6H62.7Q89.4 -36.6 89.4 -16.7Q89.4 -12.9 88.2 -9.6Q87 -6.4 84.9 -3.8Q82.7 -1.2 79.7 0.7Q76.7 2.6 72.9 3.7V3.9Q74.6 4.4 76.1 5.5Q77.6 6.7 79.1 8.2Q80.5 9.8 81.8 11.5Q83.1 13.3 84.2 15ZM53.1 -24.3V-3.9H60.2Q65.5 -3.9 68.7 -6.9Q72 -10.1 72 -14.7Q72 -24.3 60.5 -24.3Z"/></g>
       </g>
     </svg>
   </div>
