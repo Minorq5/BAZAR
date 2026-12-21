@@ -94,14 +94,16 @@
   .cta:active{transform:translateY(0) scale(.985)}
   .note{margin:16px 0 0;color:var(--muted);font-size:.98rem;line-height:1.5}
 
-  /* Область картинки 16:9. Чтобы заменить картинку — загрузите в репозиторий файл image.jpg (1920x1080), код менять не нужно.
+  /* Область картинки 16:9. Картинки меняются без кода: загрузите в репозиторий
+     image.jpg (для ПК) и image-mobile.jpg (для телефона). Нет файла — показывается лого.
      Скрин лучше делать в пропорции 16:9 (например 1920x1080), тогда он ляжет ровно без обрезки. */
   .figure{
     justify-self:end;width:100%;max-width:1040px;aspect-ratio:16/9;
     background:#000;border:2px solid var(--frame);border-radius:4px;overflow:hidden;
     opacity:0;animation:fade 1.2s var(--ease) .4s forwards;
   }
-  .figure img{display:block;width:100%;height:100%;object-fit:cover}
+  .figure img{display:block;width:100%;height:100%;object-fit:cover;visibility:hidden}
+  .figure img.ready{visibility:visible}
 
   @keyframes fade{to{opacity:1}}
   @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -175,11 +177,27 @@
   </div>
 
   <div class="figure">
-    <img src="image.jpg" onerror="this.onerror=null;this.src='logo.svg'" alt="Bazaar" width="1920" height="1080">
+    <img id="shot" src="logo.svg" alt="Bazaar" width="1920" height="1080">
   </div>
 </main>
 
 <script>
+  // Картинка в рамке: телефон -> image-mobile.jpg, ПК -> image.jpg, иначе лого
+  (function () {
+    var img = document.getElementById('shot');
+    var list = matchMedia('(max-width:860px)').matches ? ['image-mobile.jpg', 'image.jpg'] : ['image.jpg'];
+    function done(src) { if (src) img.src = src; img.className = 'ready'; }
+    function next(i) {
+      if (i >= list.length) return done(null);
+      var t = new Image();
+      t.onload = function () { done(list[i]); };
+      t.onerror = function () { next(i + 1); };
+      t.src = list[i];
+    }
+    next(0);
+    setTimeout(function () { if (!img.className) done(null); }, 4000);
+  })();
+
   (function () {
     var api = 'https://onspwaqjpqdgsqnusvhx.supabase.co/rest/v1/events';
     var key = 'sb_publishable_9I97UZgBELqvKtQNBjXblA_Vm8PNxiH';
