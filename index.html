@@ -94,7 +94,7 @@
   .cta:active{transform:translateY(0) scale(.985)}
   .note{margin:16px 0 0;color:var(--muted);font-size:.98rem;line-height:1.5}
 
-  /* Область картинки: рамка 2:1. Чтобы заменить картинку — поменяйте src у <img> внутри .figure.
+  /* Область картинки 16:9. Чтобы заменить картинку — загрузите в репозиторий файл image.jpg (1920x1080), код менять не нужно.
      Скрин лучше делать в пропорции 16:9 (например 1920x1080), тогда он ляжет ровно без обрезки. */
   .figure{
     justify-self:end;width:100%;max-width:1040px;aspect-ratio:16/9;
@@ -175,7 +175,7 @@
   </div>
 
   <div class="figure">
-    <img src="logo.svg" alt="Bazaar" width="1920" height="1080">
+    <img src="image.jpg" onerror="this.onerror=null;this.src='logo.svg'" alt="Bazaar" width="1920" height="1080">
   </div>
 </main>
 
